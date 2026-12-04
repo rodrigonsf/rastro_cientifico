@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#174b3e">
-<title>Rastro Científico · Edição CNPq 0.4.2</title>
+<title>Rastro Científico · Edição CNPq 0.4.3</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#20312d;background:#f4f6f2;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}
@@ -14,9 +14,11 @@
 .local{font-size:12px;color:var(--muted)}.local:before{content:"";display:inline-block;width:7px;height:7px;background:#4d9b72;border-radius:50%;margin-right:7px}
 .hero{padding:42px 0 26px}.eyebrow{margin:0 0 8px;color:#668077;font-size:10px;font-weight:750;letter-spacing:.14em}
 h1{font-size:34px;letter-spacing:-.04em;margin:0 0 9px}h1 em{font-family:Georgia,serif;color:var(--green)}.sub{margin:0;color:var(--muted);font-size:14px;line-height:1.6;max-width:700px}
-.tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);margin:14px 0 22px;overflow:auto}
-.tab{border:0;background:transparent;color:#64746c;padding:12px 15px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-size:13px}
-.tab.active{color:var(--green);font-weight:700;border-color:var(--green)}
+.tabs{display:flex;gap:8px;border-bottom:0;margin:14px 0 22px;overflow-x:auto;padding:4px 0 8px}
+.tab{border:1px solid var(--line);border-radius:9px;background:#fff;color:#42544b;padding:10px 15px;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.tab:hover{background:var(--green2);border-color:#b8cfc0}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.tab:focus-visible{outline:3px solid #9bbcac;outline-offset:2px}
 .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:18px;align-items:start}
 .card{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 6px 22px #20312d08}
 .card h2{font-size:18px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.field{margin-top:15px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
@@ -34,6 +36,21 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 .footer{display:flex;justify-content:space-between;gap:10px;padding:26px 0 35px;color:#84918a;font-size:10px}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#203b32;color:white;padding:11px 16px;border-radius:8px;font-size:12px;box-shadow:0 5px 20px #0002;display:none;max-width:90vw}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.shell{padding:0 16px}.hero{padding-top:30px}h1{font-size:29px}.card{padding:17px}.footer{flex-direction:column}.row{grid-template-columns:1fr}}
+
+/* Exemplos orientativos para a finalidade específica */
+.purpose-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.purpose-layout textarea{min-height:190px}
+.purpose-examples{background:var(--green2);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:13px 14px;font-size:13px}
+.purpose-examples h3{margin:0 0 4px;font-size:14px}
+.purpose-examples .example-hint{margin:0 0 10px;color:var(--muted)}
+.purpose-examples ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.purpose-examples li{padding:9px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-style:italic;line-height:1.45}
+.purpose-examples button{font:inherit;font-size:12px;color:var(--green);background:var(--card);border:1px solid var(--green);border-radius:8px;padding:6px 10px;cursor:pointer}
+.purpose-examples button:hover{filter:brightness(.97)}
+.purpose-examples button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.purpose-examples .example-note{margin:10px 0 0;color:var(--muted);font-size:12px}
+.purpose-examples[hidden]{display:none}
+@media(max-width:760px){.purpose-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -62,6 +79,13 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <form id="research-form">
 <input type="hidden" id="research-id">
 <div class="field"><label for="research-title">Título da pesquisa *</label><input id="research-title" required maxlength="240" placeholder="Ex.: Análise de práticas de leitura acadêmica"></div>
+<div class="field"><label for="research-type">Tipo de trabalho acadêmico</label><select id="research-type">
+<option value="">Selecione (opcional)</option>
+<option value="Artigo">Artigo</option>
+<option value="TCC">TCC</option>
+<option value="Dissertação">Dissertação</option>
+<option value="Tese">Tese</option>
+</select></div>
 <div class="field"><label for="research-field">Área do conhecimento (opcional)</label><input id="research-field" maxlength="120" placeholder="Ex.: Letras, Educação, Saúde"></div>
 <div class="field"><label for="research-description">Descrição ou observações (opcional)</label><textarea id="research-description" maxlength="2000" placeholder="Anotações para identificar o trabalho..."></textarea></div>
 <div class="actions"><button class="btn primary" type="submit">Salvar pesquisa</button><button class="btn ghost hidden" type="button" id="cancel-research">Cancelar edição</button></div>
@@ -99,9 +123,13 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 </div>
 <div class="field"><label for="usage-phase">Fase da pesquisa *</label><select id="usage-phase" required><option value="">Selecione</option><option>Definição do problema</option><option>Revisão de literatura</option><option>Planejamento metodológico</option><option>Coleta de dados</option><option>Tratamento ou organização de dados</option><option>Análise de dados</option><option>Interpretação dos resultados</option><option>Redação</option><option>Revisão e edição</option><option>Tradução</option><option>Outra</option></select></div>
 <div class="field hidden" id="usage-iap-training-wrap"><label for="usage-iap-training">O projeto envolve treinamento de modelo de IAP?</label><select id="usage-iap-training"><option value="unknown">Não informado</option><option value="yes">Sim</option><option value="no">Não</option></select><p class="muted" style="margin:6px 0 0">A declaração formal prevista no art. 9º da Portaria CNPq nº 3.004/2026 aplica-se a projetos que envolvam treinamento de modelos. O uso de uma ferramenta pronta, por si só, não permite concluir que houve treinamento.</p></div>
-<div class="field"><label for="usage-purpose">Finalidade específica *</label><textarea id="usage-purpose" required maxlength="1500" placeholder="Explique para que a ferramenta foi utilizada nesta etapa."></textarea></div>
-<div class="field"><label for="usage-human">Intervenção humana</label><textarea id="usage-human" maxlength="1500" placeholder="Como você orientou, selecionou, corrigiu ou complementou o resultado?"></textarea></div>
-<div class="field"><label for="usage-validation">Verificação e validação</label><textarea id="usage-validation" maxlength="1500" placeholder="O que foi conferido? Como você verificou a confiabilidade do resultado?"></textarea></div>
+<div class="field"><label for="usage-purpose">Finalidade específica *</label>
+<div class="purpose-layout">
+<textarea id="usage-purpose" required maxlength="1500" placeholder="Explique para que a ferramenta foi utilizada nesta etapa."></textarea>
+<aside class="purpose-examples" id="usage-purpose-examples" aria-live="polite" hidden></aside>
+</div></div>
+<div class="field"><label for="usage-human">Intervenção humana <span class="muted" style="font-weight:400">(Não é exigido expressamente como campo pelo CNPq, mas é relevante para a documentação do pesquisador.)</span></label><textarea id="usage-human" maxlength="1500" placeholder="Como você orientou, selecionou, corrigiu ou complementou o resultado?"></textarea></div>
+<div class="field"><label for="usage-validation">Verificação e validação <span class="muted" style="font-weight:400">(Não é exigido expressamente como campo pelo CNPq, mas é relevante para a documentação do pesquisador.)</span></label><textarea id="usage-validation" maxlength="1500" placeholder="O que foi conferido? Como você verificou a confiabilidade do resultado?"></textarea></div>
 <div class="actions"><button class="btn primary" type="submit">Salvar utilização</button><button class="btn ghost hidden" type="button" id="cancel-usage">Cancelar edição</button></div>
 </form>
 </div>
@@ -117,8 +145,14 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <h2>Gerar declaração de uso de IA</h2>
 <p class="muted">Selecione uma pesquisa e gere um rascunho consolidado a partir dos registros existentes. Revise o texto antes de utilizá-lo em artigo, relatório, tese ou outro documento.</p>
 <div class="field"><label for="declaration-research">Pesquisa *</label><select id="declaration-research"><option value="">Selecione uma pesquisa</option></select></div>
+<div class="field"><label for="declaration-funder">Agência de fomento</label><select id="declaration-funder">
+<option value="">Selecione uma opção</option><option value="Não informar">Não informar</option><option value="CNPq">CNPq</option><option value="CAPES">CAPES</option><option value="FINEP">FINEP</option><option value="Fundação estadual (FAP)">Fundação estadual (FAP)</option><option value="Outra agência">Outra agência</option><option value="Sem apoio de agência de fomento">Sem apoio de agência de fomento</option>
+</select></div>
+<div class="field"><label for="declaration-review">Revisão do conteúdo gerado *</label><select id="declaration-review" required>
+<option value="">Selecione uma opção</option><option value="Revisei e ajustei">Revisei e ajustei</option><option value="Reescrevi com palavras próprias">Reescrevi com palavras próprias</option><option value="Conferi nas fontes originais">Conferi nas fontes originais</option><option value="Ainda não revisei">Ainda não revisei</option>
+</select><p class="muted" style="margin:6px 0 0">Para gerar a declaração, selecione uma opção que indique revisão concluída. A geração fica indisponível enquanto “Ainda não revisei” estiver selecionada.</p></div>
 <div class="field"><label for="declaration-context">Contexto adicional (opcional)</label><textarea id="declaration-context" placeholder="Informações complementares que deseja incluir na declaração."></textarea></div>
-<div class="actions"><button id="generate-declaration" class="btn primary">Gerar rascunho</button></div>
+<div class="actions"><button id="generate-declaration" class="btn primary" disabled>Gerar rascunho</button></div>
 <div class="notice">O texto gerado é um rascunho para revisão humana. O Rastro Científico não certifica conformidade normativa nem substitui as instruções do periódico, programa de pós-graduação ou instituição.</div>
 </div>
 <div class="card">
@@ -142,7 +176,7 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 </div>
 <div class="card">
 <h2>Sobre esta versão</h2>
-<p class="muted"><span class="badge">Edição CNPq · 0.4.2</span></p>
+<p class="muted"><span class="badge">Edição CNPq · 0.4.3</span></p>
 <p class="muted">Esta edição permite cadastrar pesquisas, registrar utilizações de IAG e IAP, gerar rascunhos de declarações e preservar versões históricas. A declaração de IAG contempla ferramenta, versão quando disponível, etapa e finalidade específica. Para IAP, o sistema identifica se o projeto envolve treinamento de modelos, hipótese tratada no art. 9º da Portaria CNPq nº 3.004/2026. A geração é um rascunho revisável, não uma certificação de conformidade.</p>
 <div class="notice"><strong>Edição CNPq.</strong> Configurada para documentar as informações previstas nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026, observada sua aplicação no que couber aos agentes e atividades abrangidos. A declaração gerada é um rascunho revisável e não certifica conformidade. Este protótipo não envia dados para servidores.</div>
 </div>
@@ -160,7 +194,7 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <p><a href="https://git.ufrj.br/rodrigofernandes" target="_blank" rel="noopener noreferrer">GitLab dos desenvolvedores</a></p>
 </div>
 </section>
-<footer class="footer"><span>Rastro Científico · Edição CNPq 0.4.2</span><span>Armazenamento local · sem conta ou sincronização</span></footer>
+<footer class="footer"><span>Rastro Científico · Edição CNPq 0.4.3</span><span>Armazenamento local · sem conta ou sincronização</span></footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -180,7 +214,7 @@ function put(name,value){return new Promise((resolve,reject)=>{const tx=db.trans
 function remove(name,id){return new Promise((resolve,reject)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
 async function refresh(){
  const researches=await all('researches'), usages=await all('usages'), declarations=await all('declarations');
- $('research-list').innerHTML=researches.length?researches.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).map(r=>`<article class="item"><div><strong>${esc(r.title)}</strong><p>${esc(r.field||'Área não informada')} · ${usages.filter(u=>u.researchId===r.id).length} utilização(ões)</p></div><div class="item-actions"><button class="btn ghost" data-edit-research="${esc(r.id)}">Editar</button><button class="btn danger" data-delete-research="${esc(r.id)}">Excluir</button></div></article>`).join(''):'<div class="empty">Nenhuma pesquisa cadastrada. Use o formulário para criar a primeira.</div>';
+ $('research-list').innerHTML=researches.length?researches.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).map(r=>`<article class="item"><div><strong>${esc(r.title)}</strong><p>${esc(r.workType||'Tipo não informado')} · ${esc(r.field||'Área não informada')} · ${usages.filter(u=>u.researchId===r.id).length} utilização(ões)</p></div><div class="item-actions"><button class="btn ghost" data-edit-research="${esc(r.id)}">Editar</button><button class="btn danger" data-delete-research="${esc(r.id)}">Excluir</button></div></article>`).join(''):'<div class="empty">Nenhuma pesquisa cadastrada. Use o formulário para criar a primeira.</div>';
  $('usage-research').innerHTML='<option value="">Selecione uma pesquisa</option>'+researches.map(r=>`<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
  $('declaration-research').innerHTML='<option value="">Selecione uma pesquisa</option>'+researches.map(r=>`<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
  $('declaration-list').innerHTML=declarations.length?declarations.sort((a,b)=>b.generatedAt.localeCompare(a.generatedAt)).map(d=>`<article class="item"><div><strong>${esc(d.researchTitle)}</strong><p>Gerada em ${new Date(d.generatedAt).toLocaleString('pt-BR')} · ${d.snapshot.length} utilização(ões) registradas</p></div><div class="item-actions"><button class="btn ghost" data-view-declaration="${esc(d.id)}">Visualizar</button></div></article>`).join(''):'<div class="empty">Nenhuma declaração salva.</div>'; 
@@ -226,14 +260,144 @@ function populateToolOptions(type, selectedValue='') {
 
 function resetResearch(){$('research-form').reset();$('research-id').value='';$('research-form-title').textContent='Cadastrar pesquisa';$('cancel-research').classList.add('hidden');}
 function updateIapTrainingVisibility(){const isIap=$('usage-type').value==='IAP';$('usage-iap-training-wrap').classList.toggle('hidden',!isIap);$('usage-iap-training').disabled=!isIap;}
-function resetUsage(){$('usage-form').reset();$('usage-id').value='';populateToolOptions($('usage-type').value);$('usage-tool-other-wrap').classList.add('hidden');$('usage-tool-other').required=false;updateIapTrainingVisibility();$('usage-form-title').textContent='Registrar utilização de IA';$('cancel-usage').classList.add('hidden');}
-$('research-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('research-id').value||uid();const old=(await all('researches')).find(r=>r.id===id);const now=new Date().toISOString();await put('researches',{id,title:$('research-title').value.trim(),field:$('research-field').value.trim(),description:$('research-description').value.trim(),createdAt:old?.createdAt||now,updatedAt:now});resetResearch();await refresh();toast('Pesquisa salva neste navegador.');});
+function updateDeclarationGenerateState(){
+ const review=$('declaration-review').value;
+ const hasResearch=Boolean($('declaration-research').value);
+ const reviewCompleted=['Revisei e ajustei','Reescrevi com palavras próprias','Conferi nas fontes originais'].includes(review);
+ $('generate-declaration').disabled=!(hasResearch && reviewCompleted);
+}
+
+const PURPOSE_EXAMPLES = {
+ "Definição do problema": {
+  iag: [
+   "Conversei com a ferramenta para organizar minhas ideias sobre [tema] e identificar lacunas. A pergunta de pesquisa final foi formulada por mim.",
+   "Pedi sugestões de reformulação da pergunta de pesquisa. Usei duas como ponto de partida e reescrevi ambas com meus termos.",
+   "Usei para listar possíveis objeções ao meu problema de pesquisa e testar se ele está bem delimitado."
+  ]
+ },
+ "Revisão de literatura": {
+  iag: [
+   "Pedi resumos de [n] artigos que eu já havia selecionado, para triagem. Li integralmente os que entraram na revisão e conferi as referências nas bases originais.",
+   "Usei para sugerir termos de busca e sinônimos para as strings das bases [nomes das bases]. A seleção dos estudos foi minha.",
+   "Usei para mapear conceitos e autores recorrentes em [subtema]. Confirmei cada autor e obra citados direto nas fontes."
+  ]
+ },
+ "Planejamento metodológico": {
+  iag: [
+   "Pedi comparação entre abordagens possíveis ([A] e [B]) para meu objetivo. Escolhi o desenho do estudo com base no meu referencial.",
+   "Usei para revisar a clareza do roteiro de entrevista que escrevi, sem mudar o conteúdo das perguntas.",
+   "Usei para gerar um cálculo de amostra em [ferramenta/linguagem]. Conferi o resultado com [método ou fonte]."
+  ],
+  iap: [
+   "Usei um modelo preditivo ([tipo de modelo]) para estimar [variável] e definir o tamanho da amostra a ser coletada."
+  ]
+ },
+ "Coleta de dados": {
+  iag: [
+   "Usei para transcrever as entrevistas em áudio. Revisei todas as transcrições ouvindo as gravações.",
+   "Usei para gerar um rascunho do questionário, que revisei e adaptei ao meu público antes da aplicação.",
+   "Usei para extrair informações de [n] documentos ([tipo]) para uma planilha. Conferi uma amostra de [x]% manualmente."
+  ],
+  iap: [
+   "Usei um classificador ([tipo de modelo]) para filtrar automaticamente [tipo de material] segundo [critério]. Validei com amostra revisada manualmente."
+  ]
+ },
+ "Tratamento ou organização de dados": {
+  iag: [
+   "Pedi um script em [linguagem] para limpar e padronizar a planilha de respostas. Executei e validei o resultado em uma amostra feita à mão.",
+   "Usei para sugerir categorias de codificação das respostas abertas. Defini o livro de códigos final e codifiquei os dados.",
+   "Usei para organizar e padronizar as referências bibliográficas no formato [ABNT/APA]."
+  ],
+  iap: [
+   "Usei um modelo de [agrupamento/imputação/detecção de anomalias] para [objetivo] nos dados de [descrição]. Conferi os casos sinalizados individualmente."
+  ]
+ },
+ "Análise de dados": {
+  iag: [
+   "Pedi o código em [R/Python] para o teste [nome do teste] e para os gráficos. Rodei no meu ambiente e conferi os resultados com [software ou cálculo manual].",
+   "Usei para explicar a mensagem de erro do meu código de análise. A análise e a escolha dos testes são minhas.",
+   "Usei como apoio à análise de conteúdo das respostas, sugerindo agrupamentos temáticos. Revisei todos os trechos e decidi as categorias."
+  ],
+  iap: [
+   "Treinei um modelo ([tipo]) com [descrição do conjunto de dados e tamanho] para prever [variável]. Avaliei com [métrica] em dados separados para teste."
+  ]
+ },
+ "Interpretação dos resultados": {
+  iag: [
+   "Usei para sugerir explicações alternativas para o resultado de [x]. Avaliei cada uma com base na literatura e incluí só as que consegui sustentar.",
+   "Usei para identificar pontos fracos na minha discussão. As conclusões e a interpretação final são minhas."
+  ],
+  iap: [
+   "Usei técnicas de interpretabilidade ([ex.: importância de variáveis]) no modelo [tipo] para entender quais fatores mais influenciaram [resultado]."
+  ]
+ },
+ "Redação": {
+  iag: [
+   "Usei para sugerir alternativas de estrutura de tópicos do capítulo [x]. O texto foi escrito por mim.",
+   "Gerei um rascunho do resumo a partir do texto já finalizado e reescrevi com minhas palavras.",
+   "Usei para sugerir sinônimos e formas de conectar parágrafos da seção [x], sem gerar conteúdo novo."
+  ]
+ },
+ "Revisão e edição": {
+  iag: [
+   "Usei para revisar ortografia, concordância e pontuação do capítulo [x], sem pedir mudança de conteúdo. Aceitei ou rejeitei cada correção.",
+   "Usei para reduzir o texto ao limite de [n] palavras do periódico. Decidi o que cortar e conferi o sentido de cada trecho.",
+   "Usei para adaptar o texto às normas de formatação de [periódico/edital/instituição].",
+   "Pedi apontamentos de trechos confusos ou repetitivos. Reescrevi os trechos por conta própria."
+  ]
+ },
+ "Tradução": {
+  iag: [
+   "Usei para traduzir o resumo do português para o inglês. A versão final foi revisada por mim [e por revisor falante nativo].",
+   "Usei para traduzir artigos em [idioma] que não domino, para compreensão do conteúdo. Citei sempre a partir do original.",
+   "Usei para traduzir os instrumentos de coleta ([questionário/roteiro]) e conferi a equivalência com [método de validação]."
+  ]
+ },
+ "Outra": {
+  iag: [
+   "Descreva o que você pediu à ferramenta, em qual parte do trabalho e o que fez com o resultado."
+  ]
+ }
+};
+const PURPOSE_EXAMPLES_IAP_GENERAL = [
+ "Usei um modelo de [tipo] para [objetivo] com [descrição dos dados]. Informe a origem dos dados de treinamento e como o desempenho foi avaliado.",
+ "Usei uma ferramenta de aprendizado de máquina para [tarefa] em [etapa]. Descrevo o que o modelo previu e como validei os resultados."
+];
+function renderPurposeExamples(){
+ const panel=$('usage-purpose-examples');
+ const phase=$('usage-phase').value;
+ const type=$('usage-type').value;
+ const data=PURPOSE_EXAMPLES[phase];
+ if(!phase || !data){panel.hidden=true;panel.innerHTML='';return;}
+ const list=type==='IAP'?(data.iap||PURPOSE_EXAMPLES_IAP_GENERAL):(data.iag||[]);
+ if(!list.length){panel.hidden=true;panel.innerHTML='';return;}
+ const step=2;
+ let pos=Math.floor(Math.random()*list.length);
+ const escapeExample=value=>String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const draw=()=>{
+  const count=Math.min(step,list.length);
+  const items=Array.from({length:count},(_,i)=>list[(pos+i)%list.length]);
+  panel.hidden=false;
+  panel.innerHTML=`<h3>Exemplos para ${escapeExample(phase.toLowerCase())}</h3>
+   <p class="example-hint">Diga o que foi feito, em qual parte do trabalho e o que você fez com o resultado.</p>
+   <ul>${items.map(item=>`<li>${escapeExample(item)}</li>`).join('')}</ul>
+   ${list.length>count?'<button type="button" id="more-purpose-examples">Ver outros exemplos</button>':''}
+   <p class="example-note">São referências. Escreva com suas palavras o que realmente aconteceu no seu caso.</p>`;
+  const more=$('more-purpose-examples');
+  if(more)more.addEventListener('click',()=>{pos=(pos+count)%list.length;draw();$('more-purpose-examples')?.focus();});
+ };
+ draw();
+}
+function resetUsage(){$('usage-form').reset();$('usage-id').value='';populateToolOptions($('usage-type').value);$('usage-tool-other-wrap').classList.add('hidden');$('usage-tool-other').required=false;updateIapTrainingVisibility();renderPurposeExamples();$('usage-form-title').textContent='Registrar utilização de IA';$('cancel-usage').classList.add('hidden');}
+$('research-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('research-id').value||uid();const old=(await all('researches')).find(r=>r.id===id);const now=new Date().toISOString();await put('researches',{id,title:$('research-title').value.trim(),workType:$('research-type').value,field:$('research-field').value.trim(),description:$('research-description').value.trim(),createdAt:old?.createdAt||now,updatedAt:now});resetResearch();await refresh();toast('Pesquisa salva neste navegador.');});
 $('cancel-research').addEventListener('click',resetResearch);
 $('usage-form').addEventListener('submit',async e=>{e.preventDefault();const id=$('usage-id').value||uid();const old=(await all('usages')).find(u=>u.id===id);const now=new Date().toISOString();await put('usages',{id,researchId:$('usage-research').value,aiType:$('usage-type').value,tool:($('usage-tool-select').value==='__other__' ? $('usage-tool-other').value.trim() : $('usage-tool-select').value),model:$('usage-model').value.trim(),version:$('usage-version').value.trim(),phase:$('usage-phase').value,purpose:$('usage-purpose').value.trim(),humanIntervention:$('usage-human').value.trim(),validation:$('usage-validation').value.trim(),iapTraining:$('usage-type').value==='IAP'?$('usage-iap-training').value:'not_applicable',createdAt:old?.createdAt||now,updatedAt:now});resetUsage();await refresh();toast('Utilização registrada neste navegador.');});
 $('cancel-usage').addEventListener('click',resetUsage);
+$('usage-phase').addEventListener('change',renderPurposeExamples);
 $('usage-type').addEventListener('change',()=>{
  populateToolOptions($('usage-type').value);
  updateIapTrainingVisibility();
+ renderPurposeExamples();
 });
 $('usage-tool-select').addEventListener('change',()=>{
  const other=$('usage-tool-select').value==='__other__';
@@ -242,14 +406,14 @@ $('usage-tool-select').addEventListener('change',()=>{
  if(!other)$('usage-tool-other').value='';
 });
 
-$('research-list').addEventListener('click',async e=>{const edit=e.target.dataset.editResearch,del=e.target.dataset.deleteResearch;if(edit){const r=(await all('researches')).find(x=>x.id===edit);if(!r)return;$('research-id').value=r.id;$('research-title').value=r.title;$('research-field').value=r.field;$('research-description').value=r.description;$('research-form-title').textContent='Editar pesquisa';$('cancel-research').classList.remove('hidden');$('research-title').focus();}if(del){const uses=(await all('usages')).filter(u=>u.researchId===del);if(!confirm(`Excluir esta pesquisa${uses.length?' e suas '+uses.length+' utilizações':''}? Esta ação não pode ser desfeita.`))return;for(const u of uses)await remove('usages',u.id);await remove('researches',del);await refresh();toast('Pesquisa excluída.');}});
+$('research-list').addEventListener('click',async e=>{const edit=e.target.dataset.editResearch,del=e.target.dataset.deleteResearch;if(edit){const r=(await all('researches')).find(x=>x.id===edit);if(!r)return;$('research-id').value=r.id;$('research-title').value=r.title;$('research-type').value=r.workType||'';$('research-field').value=r.field;$('research-description').value=r.description;$('research-form-title').textContent='Editar pesquisa';$('cancel-research').classList.remove('hidden');$('research-title').focus();}if(del){const uses=(await all('usages')).filter(u=>u.researchId===del);if(!confirm(`Excluir esta pesquisa${uses.length?' e suas '+uses.length+' utilizações':''}? Esta ação não pode ser desfeita.`))return;for(const u of uses)await remove('usages',u.id);await remove('researches',del);await refresh();toast('Pesquisa excluída.');}});
 $('usage-list').addEventListener('click',async e=>{const edit=e.target.dataset.editUsage,del=e.target.dataset.deleteUsage;if(edit){const u=(await all('usages')).find(x=>x.id===edit);if(!u)return;$('usage-id').value=u.id;$('usage-research').value=u.researchId;$('usage-type').value=u.aiType;populateToolOptions(u.aiType,u.tool);$('usage-model').value=u.model;$('usage-version').value=u.version;$('usage-phase').value=u.phase;$('usage-purpose').value=u.purpose;$('usage-human').value=u.humanIntervention;$('usage-validation').value=u.validation;$('usage-iap-training').value=u.iapTraining||'unknown';updateIapTrainingVisibility();$('usage-form-title').textContent='Editar utilização de IA';$('cancel-usage').classList.remove('hidden');$('usage-tool-select').focus();}if(del){if(!confirm('Excluir este registro de utilização?'))return;await remove('usages',del);await refresh();toast('Utilização excluída.');}});
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));['research','usage','declarations','backup','about'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==btn.dataset.tab));}));
 $('export').addEventListener('click',async()=>{const payload={format:'rastro-cientifico-backup',schemaVersion:1,exportedAt:new Date().toISOString(),researches:await all('researches'),usages:await all('usages'),declarations:await all('declarations')};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`rastro-cientifico-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);toast('Backup exportado.');});
 $('import-trigger').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='rastro-cientifico-backup'||data.schemaVersion!==1||!Array.isArray(data.researches)||!Array.isArray(data.usages)||!Array.isArray(data.declarations??[]))throw new Error('Formato de backup não reconhecido.');if(!confirm('A restauração adicionará ou atualizará registros com os mesmos identificadores. Deseja continuar?'))return;for(const r of data.researches)await put('researches',r);for(const u of data.usages)await put('usages',u);for(const d of (data.declarations??[]))await put('declarations',d);await refresh();toast('Backup restaurado.');}catch(err){alert('Não foi possível restaurar o arquivo: '+err.message);}finally{e.target.value='';}});
 
-function composeDeclaration(research, usages, context){
+function composeDeclaration(research, usages, context, funder, review){
  const iag=usages.filter(u=>u.aiType==='IAG');
  const iap=usages.filter(u=>u.aiType==='IAP');
  const iapTraining=iap.filter(u=>u.iapTraining==='yes');
@@ -267,7 +431,10 @@ function composeDeclaration(research, usages, context){
  };
  let text=`DECLARAÇÃO DE USO DE FERRAMENTAS DE INTELIGÊNCIA ARTIFICIAL\n\n`;
  text+=`Pesquisa: ${research.title}\n`;
+ if(research.workType) text+=`Tipo de trabalho: ${research.workType}\n`;
  if(research.field) text+=`Área do conhecimento: ${research.field}\n`;
+  if(funder) text+=`Agência de fomento: ${funder}\n`;
+  text+=`Revisão do conteúdo gerado: ${review}\n`;
  text+=`\nEm observância às diretrizes aplicáveis do Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq), documentam-se as utilizações de Inteligência Artificial Generativa (IAG) e, quando aplicável, de Inteligência Artificial Preditiva (IAP), conforme discriminado a seguir, com indicação da versão quando disponível, da etapa da pesquisa e da finalidade específica de utilização.\n`;
  if(iag.length){
   text+=`\n1. UTILIZAÇÃO DE INTELIGÊNCIA ARTIFICIAL GENERATIVA (IAG)\n\n`;
@@ -292,12 +459,18 @@ function composeDeclaration(research, usages, context){
  text+=`\nObservação: revise esta declaração e verifique as orientações aplicáveis ao seu projeto e ao sistema de submissão. A declaração gerada não constitui certificação automática de conformidade normativa.\n`;
  return {text,counts:{iag:iag.length,iap:iap.length,iapTraining:iapTraining.length}};
 }
+$('declaration-research').addEventListener('change',updateDeclarationGenerateState);
+$('declaration-review').addEventListener('change',updateDeclarationGenerateState);
+updateDeclarationGenerateState();
 $('generate-declaration').addEventListener('click',async()=>{
  const research=(await all('researches')).find(r=>r.id===$('declaration-research').value);
  if(!research){toast('Selecione uma pesquisa.');return;}
  const usages=(await all('usages')).filter(u=>u.researchId===research.id);
- const result=composeDeclaration(research,usages,$('declaration-context').value);
- currentDraft={id:uid(),researchId:research.id,researchTitle:research.title,generatedAt:new Date().toISOString(),normativeEdition:'CNPq - Portarias nº 2.664/2026 e nº 3.004/2026',templateVersion:'0.4.2',sourceUsageIds:usages.map(u=>u.id),snapshot:structuredClone(usages),originalText:result.text,text:result.text};
+ const funder=$('declaration-funder').value;
+  const review=$('declaration-review').value;
+  if(!['Revisei e ajustei','Reescrevi com palavras próprias','Conferi nas fontes originais'].includes(review)){toast('Revise o conteúdo gerado antes de gerar a declaração.');updateDeclarationGenerateState();return;}
+  const result=composeDeclaration(research,usages,$('declaration-context').value,funder,review);
+ currentDraft={id:uid(),researchId:research.id,researchTitle:research.title,generatedAt:new Date().toISOString(),normativeEdition:'CNPq - Portarias nº 2.664/2026 e nº 3.004/2026',templateVersion:'0.4.3',fundingAgency:funder,contentReview:review,sourceUsageIds:usages.map(u=>u.id),snapshot:structuredClone(usages),originalText:result.text,text:result.text};
  $('declaration-output').innerHTML=`<div class="notice"><strong>Rascunho gerado.</strong> ${result.counts.iag} registro(s) IAG e ${result.counts.iap} registro(s) IAP, dos quais ${result.counts.iapTraining} indicam treinamento de modelos. Revise integralmente o texto.</div><textarea id="draft-text" style="min-height:300px;margin-top:12px">${esc(result.text)}</textarea>`;
  $('declaration-actions').classList.remove('hidden');
 });
@@ -326,7 +499,8 @@ $('declaration-list').addEventListener('click',async e=>{
 // Inicializa os controles imediatamente, sem depender da abertura do IndexedDB.
 populateToolOptions($('usage-type').value || 'IAG');
 updateIapTrainingVisibility();
-openDB().then(async d=>{db=d;populateToolOptions($('usage-type').value || 'IAG');updateIapTrainingVisibility();await refresh();}).catch(err=>{alert('Não foi possível iniciar o armazenamento local: '+err.message+'\\n\\nTente abrir este arquivo em uma janela normal do Chrome ou Edge.');});
+renderPurposeExamples();
+openDB().then(async d=>{db=d;populateToolOptions($('usage-type').value || 'IAG');updateIapTrainingVisibility();renderPurposeExamples();await refresh();}).catch(err=>{alert('Não foi possível iniciar o armazenamento local: '+err.message+'\\n\\nTente abrir este arquivo em uma janela normal do Chrome ou Edge.');});
 })();
 </script>
 </body>
