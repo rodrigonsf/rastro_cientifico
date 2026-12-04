@@ -80,7 +80,7 @@ A Edição Geral não integra a versão 0.4.3.
 ## Repositórios
 
 - [GitLab](https://git.ufrj.br/rodrigonsf/rastro_cientifico)
-- [GitHub](https://github.com/rodrigonsf/rastro_cientifico)
+- [GitHub](https://github.com/epsitemeria/rastro_cientifico)
 
 ## Versão
 
