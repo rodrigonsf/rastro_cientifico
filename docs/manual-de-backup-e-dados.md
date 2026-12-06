@@ -25,7 +25,7 @@ Por isso, mantenha cópias de segurança fora do navegador.
 4. Aguarde o download do arquivo.
 5. Guarde o arquivo em local seguro, preferencialmente com uma segunda cópia em outro dispositivo ou serviço de armazenamento confiável.
 
-O arquivo JSON contém pesquisas, utilizações de IA e declarações históricas. Trate-o como um arquivo que pode conter informações da sua pesquisa e proteja seu acesso. Trate-o como um arquivo que pode conter informações da sua pesquisa e proteja seu acesso.
+O arquivo JSON contém pesquisas, utilizações de IA e declarações históricas. Trate-o como um arquivo que pode conter informações da sua pesquisa e proteja seu acesso.
 
 ## 3. Restaurar um backup
 

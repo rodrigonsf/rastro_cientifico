@@ -1,18 +1,20 @@
 # Download do Rastro Científico
 
-**Versão do código: 0.4.3 | Edição CNPq**
+**Código integrado à main: versão 0.4.4 | Edição CNPq**
 
-## Baixar
+## Situação da publicação
 
-Acesse a página oficial de Releases do projeto:
+A versão 0.4.4 está integrada à branch principal (`main`), mas sua Release e seu pacote distribuível ainda não foram publicados neste repositório.
 
-**[Baixar o Rastro Científico 0.4.3](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.3)**
+Por isso, **não há, neste momento, um link de download oficial para a versão 0.4.4**. Não utilize links de Releases de outro repositório como se fossem a distribuição oficial da Epistemeria.
 
-Na página da versão, consulte os arquivos e as instruções disponibilizados pelo projeto. O pacote ZIP deverá estar anexado à seção **Assets** da Release para download direto.
+Esta página será atualizada quando a Release 0.4.4 e seu pacote ZIP estiverem publicados no repositório oficial:
 
-## Como executar
+[Releases do Rastro Científico na Epistemeria](https://github.com/epistemeria/rastro_cientifico/releases)
 
-1. Baixe o pacote ZIP da versão 0.4.3, quando disponibilizado na Release.
+## Como executar quando o pacote estiver disponível
+
+1. Baixe o pacote ZIP anexado à Release oficial.
 2. Extraia o conteúdo do arquivo.
 3. Abra o arquivo `index.html` no Google Chrome ou Microsoft Edge.
 4. A aplicação será executada localmente no navegador. Não é necessário instalar Node.js, npm, servidor ou realizar compilação.

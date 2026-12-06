@@ -2,7 +2,7 @@
 
 **Edição CNPq | Versão 0.4.4 integrada à branch principal**
 
-<sub>⬇️ **[Baixar a versão estável publicada 0.4.3](https://github.com/epistemeria/rastro_cientifico/releases/tag/v0.4.3)** · [Instruções de download](DOWNLOAD.md)</sub>
+<sub>⬇️ **Versão 0.4.4 em preparação para publicação** · [Instruções e situação do download](DOWNLOAD.md)</sub>
 
 Ferramenta de apoio ao registro e à documentação do uso de Inteligência Artificial Generativa (IAG) e Inteligência Artificial Preditiva (IAP) na pesquisa científica.
 
@@ -21,13 +21,17 @@ Consulte o guia passo a passo para abrir a aplicação, cadastrar pesquisas, reg
 
 ## Começar a utilizar
 
-1. A versão distribuída atualmente na área de Releases é a 0.4.3. Baixe o pacote ZIP correspondente.
+O código da versão 0.4.4 está integrado à branch principal (`main`), mas a Release e o pacote distribuível ainda não foram publicados. Consulte [DOWNLOAD.md](DOWNLOAD.md) para acompanhar a situação e não confundir o código em desenvolvimento integrado com uma versão oficialmente distribuída.
+
+Quando o pacote for publicado:
+
+1. Baixe o ZIP anexado à Release correspondente.
 2. Extraia o arquivo.
 3. Abra `index.html` em um navegador moderno, preferencialmente Google Chrome ou Microsoft Edge.
 4. Cadastre uma pesquisa e registre cada ferramenta utilizada em um registro próprio.
 5. Gere, revise e salve a declaração correspondente.
 
-A versão 0.4.4 já está integrada à branch principal (`main`), mas sua Release ainda não foi publicada. Até a publicação do pacote 0.4.4, o download oficial continua sendo a versão 0.4.3. A aplicação é executada diretamente no navegador. Não exige instalação de Node.js, npm, servidor ou compilação.
+A aplicação é executada diretamente no navegador. Não exige instalação de Node.js, npm, servidor ou compilação.
 
 ## Funcionalidades
 
@@ -87,7 +91,6 @@ A Edição Geral não integra a versão 0.4.4.
 - Produto: Rastro Científico
 - Edição: CNPq
 - Versão integrada à branch principal: 0.4.4
-- Última versão publicada como Release: 0.4.3
 - Situação: código 0.4.4 integrado à `main`; publicação da Release e do pacote distribuível pendente.
 - Aplicação: arquivo HTML independente.
 - Persistência: IndexedDB local.
